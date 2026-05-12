@@ -8,57 +8,61 @@ namespace Arboles
 {
     internal class ArbolBB
     {
-        Nodo raiz;
+        private Nodo raiz;
 
-        public void Ingresar(int dato)
+        public ArbolBB()
         {
-            Nodo nuevo = new Nodo(dato);
-            if(raiz == null)
+            raiz = null;
+        }
+
+        public void Insertar(int valor)
+        {
+            raiz = InsertarRecursivo(raiz, valor);
+        }
+
+        public Nodo InsertarRecursivo(Nodo raiz, int v)
+        {
+            if (raiz == null) return new Nodo(v);
+
+            if (raiz.Dato < v) raiz.Der = InsertarRecursivo(raiz.Der, v);
+            else if (raiz.Dato > v) raiz.Izq = InsertarRecursivo(raiz.Izq, v);
+            else return null;
+
+                return raiz;
+        }
+        
+        public void RecorrerOrden()
+        {
+            RecorrerInOrdenRec(raiz);
+        }
+        public void RecorrerInOrdenRec(Nodo r)
+        {
+            if( r != null)
             {
-                raiz = nuevo;
-            }
-            else
-            {
-                Nodo valor = raiz;
-                Nodo anterior = null;
-                while(valor != null)
-                {
-                    anterior = valor;
-                    if (valor.Dato > dato)
-                    {
-                        valor = valor.Der;
-                    }
-                    else
-                    {
-                        valor = valor.Izq;
-                    }
-                    if(anterior.Dato < dato)
-                    {
-                        anterior.Izq.Dato = dato;
-                    }
-                    else
-                    {
-                        anterior.Der.Dato = dato;
-                    }
-                }
+                RecorrerInOrdenRec(r.Izq);
+                Console.Write(r.Dato + "");
+                RecorrerInOrdenRec(r.Der);
             }
         }
 
-        public void Mostrar()
+        public void RecorrerPreOrdenRec(Nodo r)
         {
-            if(raiz == null)
+            if(r != null)
             {
-                Console.WriteLine("No ha ingresado ningun dato.");
-            }
-            else
-            {
-                Nodo actual = raiz;
-
-                while (actual != null)
-                {
-
-                }
+                Console.WriteLine(r.Dato + "");
+                RecorrerPreOrdenRec(r.Izq);
+                RecorrerPreOrdenRec(r.Der);
             }
         }
+        public void RecorrerPostOrdenRec(Nodo r)
+        {
+            if(r != null)
+            {
+                RecorrerPostOrdenRec(r.Izq);
+                RecorrerPostOrdenRec(r.Der);
+                Console.WriteLine(r.Dato + "");
+            }
+        }
+           
     }
 }

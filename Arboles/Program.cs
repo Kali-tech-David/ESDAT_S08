@@ -16,12 +16,14 @@ namespace ArbolesBin
                 
                 if(int.TryParse(Entrada, out int num))
                 {
-                    arbol.Ingresar(num);
+                    arbol.Insertar(num);
                 }
 
                 if (Entrada == "exit")
                     break;
+
             }
+            arbol.RecorrerOrden();
         }
     }
 }
